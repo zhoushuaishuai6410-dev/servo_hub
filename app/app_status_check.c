@@ -876,6 +876,13 @@ void AppStatusScanSlow(void)
         }
     }
 
+    if (kAppCheck.p_bsp_error->bit_band.error_nfault)  //扫描到 nFault 错误
+    {
+        kAppCheck.error.bits.nfault_error = true;
+        axis->motor_ctl_sm_output.state = MOTOR_CTL_SM_STATE_ERROR;
+        axis->motor_ctl_sm_output.error = MOTOR_CTL_SM_NFAULT_ERROR;
+    }
+
     // 发生错误失能电机
     if (kAppCheck.error.all != 0)
     {
