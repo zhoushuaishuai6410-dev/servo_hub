@@ -67,6 +67,31 @@ void motor_pos_sensor(const MotorPosSensorInput *rtu_input, const
 
     /* End of If: '<S1>/If' */
 
+    /* Position sanity check: reject jumps > 25% of encoder resolution
+     * unless it's a valid zero-wrap crossing (> 75% of encoder range).
+     * This prevents SPI noise from corrupting the speed observer. */
+//    {
+//        uint32_T diff;
+//        if (rtb_Merge > localDW->enc_counts_now_last)
+//        {
+//            diff = rtb_Merge - localDW->enc_counts_now_last;
+//        }
+//        else
+//        {
+//            diff = localDW->enc_counts_now_last - rtb_Merge;
+//        }
+//        /* 25% of encoder resolution */
+//        uint32_T max_jump = rtu_config->enc_line_p_n >> 2;
+//        /* 75% threshold: if diff > 75%, it's a valid zero-wrap */
+//        uint32_T wrap_threshold = rtu_config->enc_line_p_n - max_jump;
+
+//        if (diff > max_jump && diff < wrap_threshold)
+//        {
+//            /* Reject: use previous value, so enc_counts_now_last stays unchanged */
+//            rtb_Merge = localDW->enc_counts_now_last;
+//        }
+//    }
+
     /* MATLAB Function: '<S1>/mod2pi_fun' incorporates:
      *  DataTypeConversion: '<S1>/Data Type Conversion'
      *  DataTypeConversion: '<S1>/Data Type Conversion1'

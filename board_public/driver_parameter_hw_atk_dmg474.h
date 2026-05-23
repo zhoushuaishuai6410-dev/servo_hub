@@ -42,7 +42,7 @@ extern "C"
 
 
 // 硬件保护参数
-#define UNDER_VOLTAGE_PROTECTION_V      (17.0f)     // 低压保护电压
+#define UNDER_VOLTAGE_PROTECTION_V      (10.0f)     // 低压保护电压
 #define OVER_VOLTAGE_PROTECTION_V       (73.0f)     // 高压保护电压
 
 #define K_LPF_TEMP                      (0.3859f)   // 温度滤波系数  100HZ  1ms周期
